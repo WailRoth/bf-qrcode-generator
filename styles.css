@@ -7,7 +7,7 @@
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
     Ubuntu, Cantarell, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #FB6201;
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -80,15 +80,6 @@ body {
     height: 5px !important;
     margin: 3px 0 !important;
   }
-
-  .skip-controls {
-    padding: 3px 0 !important;
-  }
-
-  .btn-skip {
-    padding: 8px 20px !important;
-    font-size: 0.85rem !important;
-  }
 }
 
 h1 {
@@ -122,11 +113,11 @@ h1 {
 
 .form-group input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #FB6201;
 }
 
 .btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #FB6201;
   color: white;
   border: none;
   padding: 12px 30px;
@@ -141,7 +132,7 @@ h1 {
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 5px 20px rgba(251, 98, 1, 0.4);
 }
 
 .btn:active {
@@ -149,7 +140,7 @@ h1 {
 }
 
 .btn-secondary {
-  background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+  background: #6c757d;
 }
 
 .btn-secondary:hover {
@@ -184,7 +175,7 @@ h1 {
 }
 
 .countdown {
-  color: #667eea;
+  color: #FB6201;
   font-weight: 600;
   font-size: 1rem;
   margin: 0;
@@ -201,39 +192,9 @@ h1 {
 
 .progress-bar {
   height: 100%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #FB6201;
   border-radius: 10px;
   width: 100%;
   transition: width 5s linear;
 }
 
-.skip-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  padding: 5px 0;
-}
-
-.btn-skip {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border: none;
-  padding: 10px 24px;
-  font-size: 0.9rem;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-  font-weight: 600;
-  width: 100%;
-}
-
-.btn-skip:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
-}
-
-.btn-skip:active {
-  transform: translateY(0);
-}

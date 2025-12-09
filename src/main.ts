@@ -63,12 +63,6 @@ function startQRRefresh(cardNumber: string, constant: string, deviceId: string) 
   }, REFRESH_INTERVAL);
 }
 
-function skipToNextQR(cardNumber: string, constant: string, deviceId: string) {
-  if (refreshInterval) {
-    clearInterval(refreshInterval);
-    startQRRefresh(cardNumber, constant, deviceId);
-  }
-}
 
 function stopQRRefresh() {
   if (refreshInterval) {
@@ -77,21 +71,52 @@ function stopQRRefresh() {
   }
 }
 
+function getUrlParameters(): { [key: string]: string } {
+  const params: { [key: string]: string } = {};
+  const urlParams = new URLSearchParams(window.location.search);
+
+  for (const [key, value] of urlParams) {
+    params[key.toLowerCase()] = value;
+  }
+
+  return params;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const configSection = document.getElementById('configSection') as HTMLDivElement;
   const qrSection = document.getElementById('qrSection') as HTMLDivElement;
-  
+
   const cardNumberInput = document.getElementById('cardNumber') as HTMLInputElement;
   const deviceIdInput = document.getElementById('deviceId') as HTMLInputElement;
   const constantInput = document.getElementById('constant') as HTMLInputElement;
-  
+
   const generateBtn = document.getElementById('generateBtn') as HTMLButtonElement;
-  const backBtn = document.getElementById('backBtn') as HTMLButtonElement;
-  const skipQrBtn = document.getElementById('skipQrBtn') as HTMLButtonElement;
-  
-  cardNumberInput.value = localStorage.getItem(STORAGE_KEYS.CARD_NUMBER) || '';
-  deviceIdInput.value = localStorage.getItem(STORAGE_KEYS.DEVICE_ID) || '';
-  constantInput.value = localStorage.getItem(STORAGE_KEYS.CONSTANT) || '';
+
+  // Get URL parameters
+  const urlParams = getUrlParameters();
+
+  // Check if URL parameters are provided
+  const hasUrlParams = urlParams.cardnumber || urlParams.deviceid || urlParams.constant;
+
+  if (hasUrlParams) {
+    // Use URL parameters if available
+    cardNumberInput.value = urlParams.cardnumber || '';
+    deviceIdInput.value = urlParams.deviceid || '';
+    constantInput.value = urlParams.constant || '';
+
+    // Auto-generate QR code ONLY if ALL three parameters are in the URL
+    if (urlParams.cardnumber && urlParams.deviceid && urlParams.constant) {
+      configSection.style.display = 'none';
+      qrSection.style.display = 'flex';
+      startQRRefresh(urlParams.cardnumber, urlParams.constant, urlParams.deviceid);
+      return;
+    }
+  } else {
+    // Use localStorage values if no URL parameters
+    cardNumberInput.value = localStorage.getItem(STORAGE_KEYS.CARD_NUMBER) || '';
+    deviceIdInput.value = localStorage.getItem(STORAGE_KEYS.DEVICE_ID) || '';
+    constantInput.value = localStorage.getItem(STORAGE_KEYS.CONSTANT) || '';
+  }
   
   generateBtn.addEventListener('click', () => {
     const cardNumber = cardNumberInput.value.trim();
@@ -111,18 +136,5 @@ document.addEventListener('DOMContentLoaded', () => {
     qrSection.style.display = 'flex';
     
     startQRRefresh(cardNumber, constant, deviceId);
-  });
-  
-  backBtn.addEventListener('click', () => {
-    stopQRRefresh();
-    qrSection.style.display = 'none';
-    configSection.style.display = 'block';
-  });
-  
-  skipQrBtn.addEventListener('click', () => {
-    const cardNumber = cardNumberInput.value.trim();
-    const deviceId = deviceIdInput.value.trim();
-    const constant = constantInput.value.trim();
-    skipToNextQR(cardNumber, constant, deviceId);
   });
 });
